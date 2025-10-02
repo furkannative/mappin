@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Node as RFNode } from 'reactflow';
 import { XMarkIcon, PlusIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { usePeopleStore } from '@/store/peopleStore';
 
@@ -10,8 +11,7 @@ interface AgentSystem {
   description?: string;
 }
 
-interface Node {
-  id: string;
+interface AgentNodeData {
   title: string;
   role?: string;
   department?: string;
@@ -30,7 +30,7 @@ interface Node {
 }
 
 interface AgentDetailPanelProps {
-  selectedNode: Node | null;
+  selectedNode: RFNode<AgentNodeData> | null;
   onNodeUpdate: (id: string, data: any) => void;
   onNodeDelete: (id: string) => void;
   onClose: () => void;
@@ -38,43 +38,43 @@ interface AgentDetailPanelProps {
 
 export default function AgentDetailPanel({ selectedNode, onNodeUpdate, onNodeDelete, onClose }: AgentDetailPanelProps) {
   // Form state
-  const [title, setTitle] = useState(selectedNode?.title || '');
-  const [role, setRole] = useState(selectedNode?.role || '');
-  const [department, setDepartment] = useState(selectedNode?.department || '');
-  const [description, setDescription] = useState(selectedNode?.description || '');
-  const [isHiring, setIsHiring] = useState(selectedNode?.isHiring || false);
-  const [location, setLocation] = useState(selectedNode?.location || '');
+  const [title, setTitle] = useState(selectedNode?.data.title || '');
+  const [role, setRole] = useState(selectedNode?.data.role || '');
+  const [department, setDepartment] = useState(selectedNode?.data.department || '');
+  const [description, setDescription] = useState(selectedNode?.data.description || '');
+  const [isHiring, setIsHiring] = useState(selectedNode?.data.isHiring || false);
+  const [location, setLocation] = useState(selectedNode?.data.location || '');
   
   // AI Agent/System state
-  const [agentSystems, setAgentSystems] = useState<AgentSystem[]>(selectedNode?.agentSystems || []);
+  const [agentSystems, setAgentSystems] = useState<AgentSystem[]>(selectedNode?.data.agentSystems || []);
   const [newAgentName, setNewAgentName] = useState('');
   const [newAgentType, setNewAgentType] = useState<'agent' | 'system'>('agent');
   const [newAgentDescription, setNewAgentDescription] = useState('');
   
   // Work distribution state
-  const [humanPercentage, setHumanPercentage] = useState(selectedNode?.workDistribution?.human || 100);
-  const [aiPercentage, setAiPercentage] = useState(selectedNode?.workDistribution?.ai || 0);
+  const [humanPercentage, setHumanPercentage] = useState(selectedNode?.data.workDistribution?.human || 100);
+  const [aiPercentage, setAiPercentage] = useState(selectedNode?.data.workDistribution?.ai || 0);
   
   // Working hours state
-  const [humanHours, setHumanHours] = useState(selectedNode?.workingHours?.human || 40);
-  const [aiHours, setAiHours] = useState(selectedNode?.workingHours?.ai || 0);
+  const [humanHours, setHumanHours] = useState(selectedNode?.data.workingHours?.human || 40);
+  const [aiHours, setAiHours] = useState(selectedNode?.data.workingHours?.ai || 0);
   
   const people = usePeopleStore(state => state.people);
 
   // Update state when selectedNode changes
   useEffect(() => {
     if (selectedNode) {
-      setTitle(selectedNode.title || '');
-      setRole(selectedNode.role || '');
-      setDepartment(selectedNode.department || '');
-      setDescription(selectedNode.description || '');
-      setIsHiring(selectedNode.isHiring || false);
-      setLocation(selectedNode.location || '');
-      setAgentSystems(selectedNode.agentSystems || []);
-      setHumanPercentage(selectedNode.workDistribution?.human || 100);
-      setAiPercentage(selectedNode.workDistribution?.ai || 0);
-      setHumanHours(selectedNode.workingHours?.human || 40);
-      setAiHours(selectedNode.workingHours?.ai || 0);
+      setTitle(selectedNode.data.title || '');
+      setRole(selectedNode.data.role || '');
+      setDepartment(selectedNode.data.department || '');
+      setDescription(selectedNode.data.description || '');
+      setIsHiring(selectedNode.data.isHiring || false);
+      setLocation(selectedNode.data.location || '');
+      setAgentSystems(selectedNode.data.agentSystems || []);
+      setHumanPercentage(selectedNode.data.workDistribution?.human || 100);
+      setAiPercentage(selectedNode.data.workDistribution?.ai || 0);
+      setHumanHours(selectedNode.data.workingHours?.human || 40);
+      setAiHours(selectedNode.data.workingHours?.ai || 0);
     }
   }, [selectedNode]);
 

@@ -643,12 +643,16 @@ function OrgChart2FlowContent({ projectionPeriod }: OrgChart2FlowProps) {
 
   // Add node button click handler
   const handleAddNodeClick = useCallback(() => {
-    // Create new node in center of viewport
-    const viewport = getViewport();
-    const position = {
-      x: viewport.x + viewport.width / 2,
-      y: viewport.y + viewport.height / 2,
+    // Create new node in center of visible area using wrapper bounds
+    const bounds = reactFlowWrapper.current?.getBoundingClientRect();
+    if (!bounds) return;
+    const centerScreenPoint = {
+      x: bounds.left + bounds.width / 2,
+      y: bounds.top + bounds.height / 2,
     };
+    const position = reactFlowInstance
+      ? reactFlowInstance.screenToFlowPosition(centerScreenPoint)
+      : screenToFlowPosition(centerScreenPoint);
     
     // Create empty node data
     const newNodeData = {

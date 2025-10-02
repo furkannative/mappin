@@ -9,6 +9,7 @@ import ReactFlow, {
   applyNodeChanges,
   applyEdgeChanges,
   NodeChange,
+  NodeSelectionChange,
   EdgeChange,
   addEdge,
   Connection,
@@ -396,16 +397,15 @@ function OrgAgentFlowContent({ projectionPeriod }: OrgAgentFlowProps) {
       setNodes((nds) => applyNodeChanges(changes, nds));
       
       // Update selected node if selection changed
-      const selectionChange = changes.find(
-        (change) => change.type === 'select' && change.selected === true
-      );
+      const isNodeSelectionChange = (change: NodeChange): change is NodeSelectionChange => change.type === 'select';
+      const selectionChange = changes.find((c): c is NodeSelectionChange => c.type === 'select' && c.selected === true);
       
-      if (selectionChange && selectionChange.id) {
+      if (selectionChange) {
         const node = nodes.find((n) => n.id === selectionChange.id);
         if (node) {
           setSelectedNode(node);
         }
-      } else if (changes.every((change) => change.type === 'select' && change.selected === false)) {
+      } else if (changes.every((change) => isNodeSelectionChange(change) && change.selected === false)) {
         setSelectedNode(null);
       }
     },

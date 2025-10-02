@@ -1,11 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Node as RFNode } from 'reactflow';
 import { XMarkIcon, PlusIcon } from '@heroicons/react/24/outline';
 import { usePeopleStore } from '@/store/peopleStore';
 
-interface Node {
-  id: string;
+interface EditNodeData {
   title: string;
   role?: string;
   department?: string;
@@ -15,7 +15,7 @@ interface Node {
 }
 
 interface NodeEditPanelProps {
-  selectedNode: Node | null;
+  selectedNode: RFNode<EditNodeData> | null;
   onNodeUpdate: (id: string, data: any) => void;
   onNodeDelete: (id: string) => void;
   onClose: () => void;
@@ -23,24 +23,24 @@ interface NodeEditPanelProps {
 
 export default function NodeEditPanel({ selectedNode, onNodeUpdate, onNodeDelete, onClose }: NodeEditPanelProps) {
   // Form state
-  const [title, setTitle] = useState(selectedNode?.title || '');
-  const [role, setRole] = useState(selectedNode?.role || '');
-  const [department, setDepartment] = useState(selectedNode?.department || '');
-  const [description, setDescription] = useState(selectedNode?.description || '');
-  const [isHiring, setIsHiring] = useState(selectedNode?.isHiring || false);
-  const [location, setLocation] = useState(selectedNode?.location || '');
+  const [title, setTitle] = useState(selectedNode?.data.title || '');
+  const [role, setRole] = useState(selectedNode?.data.role || '');
+  const [department, setDepartment] = useState(selectedNode?.data.department || '');
+  const [description, setDescription] = useState(selectedNode?.data.description || '');
+  const [isHiring, setIsHiring] = useState(selectedNode?.data.isHiring || false);
+  const [location, setLocation] = useState(selectedNode?.data.location || '');
   
   const people = usePeopleStore(state => state.people);
 
   // Update state when selectedNode changes
   useEffect(() => {
     if (selectedNode) {
-      setTitle(selectedNode.title || '');
-      setRole(selectedNode.role || '');
-      setDepartment(selectedNode.department || '');
-      setDescription(selectedNode.description || '');
-      setIsHiring(selectedNode.isHiring || false);
-      setLocation(selectedNode.location || '');
+      setTitle(selectedNode.data.title || '');
+      setRole(selectedNode.data.role || '');
+      setDepartment(selectedNode.data.department || '');
+      setDescription(selectedNode.data.description || '');
+      setIsHiring(selectedNode.data.isHiring || false);
+      setLocation(selectedNode.data.location || '');
     }
   }, [selectedNode]);
 

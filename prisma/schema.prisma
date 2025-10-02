@@ -39,4 +39,6 @@ model Company {
   size     String?
   industry String?
   users    User[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
